@@ -52,20 +52,20 @@ dbutils.help()
 # MAGIC %md
 # MAGIC ## 4 · Unity Catalog objects: catalog → schema → volume
 # MAGIC If you cannot create a catalog, use an existing one you have access to: change `CATALOG` in `includes/setup`
-# MAGIC and Find & Replace `de_training` in this notebook.
+# MAGIC and Find & Replace `fdh_dbx_genai_poc` in this notebook.
 
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE CATALOG IF NOT EXISTS de_training;
-# MAGIC CREATE SCHEMA IF NOT EXISTS de_training.session1;
-# MAGIC CREATE VOLUME IF NOT EXISTS de_training.session1.raw_files
+# MAGIC CREATE CATALOG IF NOT EXISTS fdh_dbx_genai_poc;
+# MAGIC CREATE SCHEMA IF NOT EXISTS fdh_dbx_genai_poc.session1;
+# MAGIC CREATE VOLUME IF NOT EXISTS fdh_dbx_genai_poc.session1.raw_files
 # MAGIC   COMMENT 'Landing area for Session 1 files';
 
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC **Upload in the UI:** Catalog → `de_training` → `session1` → Volumes → `raw_files` → **Upload to this volume** → `orders.csv`
+# MAGIC **Upload in the UI:** Catalog → `fdh_dbx_genai_poc` → `session1` → Volumes → `raw_files` → **Upload to this volume** → `orders.csv`
 # MAGIC
 # MAGIC *Fallback if the upload is slow or blocked: run the next cell. It writes the same file with `dbutils.fs.put`.*
 
@@ -93,7 +93,7 @@ display(spark.read.option("header", True).csv(f"{VOLUME_PATH}/orders.csv"))
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE TABLE IF NOT EXISTS de_training.session1.orders (
+# MAGIC CREATE TABLE IF NOT EXISTS fdh_dbx_genai_poc.session1.orders (
 # MAGIC   order_id    INT,
 # MAGIC   customer    STRING,
 # MAGIC   product     STRING,
@@ -108,22 +108,22 @@ display(spark.read.option("header", True).csv(f"{VOLUME_PATH}/orders.csv"))
 
 # MAGIC %sql
 # MAGIC -- Load the file from the Volume into the table (loading methods in depth: Session 2)
-# MAGIC INSERT INTO de_training.session1.orders
+# MAGIC INSERT INTO fdh_dbx_genai_poc.session1.orders
 # MAGIC SELECT CAST(order_id AS INT), customer, product, category,
 # MAGIC        CAST(quantity AS INT), CAST(unit_price AS DECIMAL(10,2)), CAST(order_date AS DATE)
-# MAGIC FROM read_files('/Volumes/de_training/session1/raw_files/orders.csv',
+# MAGIC FROM read_files('/Volumes/fdh_dbx_genai_poc/session1/raw_files/orders.csv',
 # MAGIC                 format => 'csv', header => true);
 
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC SELECT * FROM de_training.session1.orders ORDER BY order_id
+# MAGIC SELECT * FROM fdh_dbx_genai_poc.session1.orders ORDER BY order_id
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- Look for: Type = MANAGED, Provider = delta, Location = storage Unity Catalog manages
-# MAGIC DESCRIBE EXTENDED de_training.session1.orders
+# MAGIC DESCRIBE EXTENDED fdh_dbx_genai_poc.session1.orders
 
 # COMMAND ----------
 
@@ -145,14 +145,14 @@ except Exception as e:
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC INSERT INTO de_training.session1.orders VALUES
+# MAGIC INSERT INTO fdh_dbx_genai_poc.session1.orders VALUES
 # MAGIC   (1021, 'Ilir', 'Dell U2724D', 'Monitors', 2, 489.00, DATE'2026-12-28');
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- A correct change: laptop prices go up 10%
-# MAGIC UPDATE de_training.session1.orders
+# MAGIC UPDATE fdh_dbx_genai_poc.session1.orders
 # MAGIC SET unit_price = unit_price * 1.10
 # MAGIC WHERE category = 'Laptops';
 
@@ -166,13 +166,13 @@ print("Last good version:", good_version)
 
 # MAGIC %sql
 # MAGIC -- The mistake: an UPDATE without a WHERE clause
-# MAGIC UPDATE de_training.session1.orders
+# MAGIC UPDATE fdh_dbx_genai_poc.session1.orders
 # MAGIC SET unit_price = 0;
 
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC SELECT * FROM de_training.session1.orders ORDER BY order_id
+# MAGIC SELECT * FROM fdh_dbx_genai_poc.session1.orders ORDER BY order_id
 
 # COMMAND ----------
 
@@ -182,27 +182,27 @@ print("Last good version:", good_version)
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC DESCRIBE HISTORY de_training.session1.orders
+# MAGIC DESCRIBE HISTORY fdh_dbx_genai_poc.session1.orders
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- Read an older version: the table itself does not change
-# MAGIC SELECT * FROM de_training.session1.orders VERSION AS OF 3 ORDER BY order_id
+# MAGIC SELECT * FROM fdh_dbx_genai_poc.session1.orders VERSION AS OF 3 ORDER BY order_id
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- Same thing with the @v shortcut, comparing versions side by side
-# MAGIC SELECT 'now' AS version, SUM(quantity * unit_price) AS revenue FROM de_training.session1.orders
+# MAGIC SELECT 'now' AS version, SUM(quantity * unit_price) AS revenue FROM fdh_dbx_genai_poc.session1.orders
 # MAGIC UNION ALL
-# MAGIC SELECT 'v3', SUM(quantity * unit_price) FROM de_training.session1.orders@v3
+# MAGIC SELECT 'v3', SUM(quantity * unit_price) FROM fdh_dbx_genai_poc.session1.orders@v3
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- Undo the mistake. Use the version just before the bad UPDATE in DESCRIBE HISTORY (normally 3).
-# MAGIC RESTORE TABLE de_training.session1.orders TO VERSION AS OF 3;
+# MAGIC RESTORE TABLE fdh_dbx_genai_poc.session1.orders TO VERSION AS OF 3;
 
 # COMMAND ----------
 
@@ -213,12 +213,12 @@ print("Last good version:", good_version)
 
 # MAGIC %sql
 # MAGIC -- RESTORE is itself a new version: history is never rewritten
-# MAGIC DESCRIBE HISTORY de_training.session1.orders
+# MAGIC DESCRIBE HISTORY fdh_dbx_genai_poc.session1.orders
 
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC SELECT * FROM de_training.session1.orders ORDER BY order_id
+# MAGIC SELECT * FROM fdh_dbx_genai_poc.session1.orders ORDER BY order_id
 
 # COMMAND ----------
 
@@ -229,19 +229,19 @@ print("Last good version:", good_version)
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC DROP TABLE de_training.session1.orders;
+# MAGIC DROP TABLE fdh_dbx_genai_poc.session1.orders;
 
 # COMMAND ----------
 
 # MAGIC %sql
 # MAGIC -- Dropped tables stay recoverable for the recovery period (default 7 days)
-# MAGIC SHOW TABLES DROPPED IN de_training.session1
+# MAGIC SHOW TABLES DROPPED IN fdh_dbx_genai_poc.session1
 
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC UNDROP TABLE de_training.session1.orders;
-# MAGIC SELECT COUNT(*) AS rows_back FROM de_training.session1.orders;
+# MAGIC UNDROP TABLE fdh_dbx_genai_poc.session1.orders;
+# MAGIC SELECT COUNT(*) AS rows_back FROM fdh_dbx_genai_poc.session1.orders;
 
 # COMMAND ----------
 
