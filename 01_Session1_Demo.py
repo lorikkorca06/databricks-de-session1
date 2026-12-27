@@ -57,7 +57,7 @@ dbutils.help()
 # COMMAND ----------
 
 # MAGIC %sql
-# MAGIC CREATE CATALOG IF NOT EXISTS fdh_dbx_genai_poc;
+# MAGIC -- CREATE CATALOG IF NOT EXISTS fdh_dbx_genai_poc;
 # MAGIC CREATE SCHEMA IF NOT EXISTS fdh_dbx_genai_poc.session1;
 # MAGIC CREATE VOLUME IF NOT EXISTS fdh_dbx_genai_poc.session1.raw_files
 # MAGIC   COMMENT 'Landing area for Session 1 files';
