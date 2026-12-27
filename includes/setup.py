@@ -5,16 +5,16 @@
 # MAGIC Everything defined here (variables, functions) becomes available in the calling notebook.
 # MAGIC
 # MAGIC **Change names in one place:** edit the three values below. If you change `CATALOG` or `SCHEMA`,
-# MAGIC also use Find & Replace (Ctrl+Shift+H in the notebook) on `de_training.session1` in the demo notebook.
+# MAGIC also use Find & Replace (Ctrl+Shift+H in the notebook) on `fdh_dbx_genai_poc.session1` in the demo notebook.
 
 # COMMAND ----------
 
-CATALOG = "de_training"   # a catalog you can create, or an existing sandbox catalog you can use
+CATALOG = "fdh_dbx_genai_poc"   # a catalog you can create, or an existing sandbox catalog you can use
 SCHEMA = "session1"
 VOLUME = "raw_files"
 
 # Optional: a cloud path covered by a Unity Catalog EXTERNAL LOCATION you can write to,
-# e.g. "abfss://container@account.dfs.core.windows.net/de_training/orders_ext"
+# e.g. "abfss://container@account.dfs.core.windows.net/fdh_dbx_genai_poc/orders_ext"
 # Leave empty if you have no external location: the demo will skip the external-table cells.
 EXTERNAL_PATH = ""
 
