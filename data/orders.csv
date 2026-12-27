@@ -1,0 +1,21 @@
+order_id,customer,product,category,quantity,unit_price,order_date
+1001,Dua,ThinkPad X1,Laptops,5,1450.00,2026-12-20
+1002,Dua,USB-C Dock,Accessories,2,189.00,2026-12-05
+1003,Jeta,USB-C Dock,Accessories,4,189.00,2026-12-07
+1004,Dua,MacBook Air,Laptops,4,1299.00,2026-12-06
+1005,Dua,Keychron K8,Accessories,5,109.00,2026-12-07
+1006,Arta,MacBook Air,Laptops,4,1299.00,2026-12-08
+1007,Blerim,ThinkPad X1,Laptops,4,1450.00,2026-12-11
+1008,Dua,USB-C Dock,Accessories,2,189.00,2026-12-17
+1009,Fatos,MX Master 3S,Accessories,5,99.00,2026-12-08
+1010,Jeta,USB-C Dock,Accessories,2,189.00,2026-12-07
+1011,Fatos,ThinkPad X1,Laptops,3,1450.00,2026-12-03
+1012,Kushtrim,MX Master 3S,Accessories,3,99.00,2026-12-24
+1013,Lena,ThinkPad X1,Laptops,4,1450.00,2026-12-06
+1014,Gresa,MacBook Air,Laptops,1,1299.00,2026-12-02
+1015,Jeta,LG 27UL850,Monitors,3,399.00,2026-12-06
+1016,Fatos,LG 27UL850,Monitors,4,399.00,2026-12-17
+1017,Dua,USB-C Dock,Accessories,2,189.00,2026-12-06
+1018,Lena,Dell U2724D,Monitors,2,489.00,2026-12-24
+1019,Kushtrim,USB-C Dock,Accessories,4,189.00,2026-12-01
+1020,Elira,MacBook Air,Laptops,1,1299.00,2026-12-11

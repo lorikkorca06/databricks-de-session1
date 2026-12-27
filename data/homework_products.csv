@@ -1,0 +1,31 @@
+product_id,product_name,category,price,stock
+1,ThinkPad X1,Laptops,1450.00,45
+2,MacBook Air,Laptops,1299.00,86
+3,HP EliteBook 840,Laptops,1180.00,88
+4,Dell XPS 13,Laptops,1349.00,97
+5,Lenovo Yoga 7,Laptops,999.00,114
+6,Asus Zenbook 14,Laptops,899.00,51
+7,Dell U2724D,Monitors,489.00,13
+8,LG 27UL850,Monitors,399.00,63
+9,Samsung ViewFinity S8,Monitors,549.00,104
+10,BenQ PD2705Q,Monitors,429.00,110
+11,HP E24 G5,Monitors,219.00,19
+12,Philips 243V,Monitors,149.00,93
+13,MX Master 3S,Accessories,99.00,63
+14,USB-C Dock,Accessories,189.00,66
+15,Keychron K8,Accessories,109.00,26
+16,Logitech C920,Accessories,79.00,69
+17,Jabra Evolve2 55,Accessories,249.00,101
+18,Anker 65W Charger,Accessories,45.00,57
+19,Samsung T7 1TB,Storage,119.00,72
+20,WD My Passport 2TB,Storage,89.00,54
+21,SanDisk Extreme 1TB,Storage,129.00,20
+22,Crucial X9 2TB,Storage,159.00,85
+23,Kingston XS1000,Storage,99.00,53
+24,LaCie Rugged 2TB,Storage,139.00,31
+25,TP-Link Archer AX55,Networking,99.00,59
+26,Netgear Orbi RBK352,Networking,229.00,110
+27,Ubiquiti U6 Lite,Networking,109.00,117
+28,Cisco CBS110,Networking,89.00,37
+29,TP-Link Deco X20,Networking,179.00,59
+30,Asus RT-AX58U,Networking,149.00,29
